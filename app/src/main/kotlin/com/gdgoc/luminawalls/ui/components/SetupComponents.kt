@@ -34,6 +34,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import com.gdgoc.luminawalls.theme.GoogleSansRounded
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.res.stringResource
+import com.gdgoc.luminawalls.R
+
 
 /**
  * Clean & minimal Setup Bottom Bar for beginner study jam.
@@ -106,6 +110,30 @@ fun SetupBottomBar(
             }
 
             // TODO: [Session 2] Tulis Button navigasi wizard ("Lanjut" / "Mulai Jelajahi") di bawah sini:
+
+            Button(
+                onClick = if (isLastPage) onFinishClicked else onNextClicked,
+                enabled = isEnabled,
+                shape = RoundedCornerShape(20.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                ),
+                modifier = Modifier.height(50.dp),
+            ) {
+                Text(
+                    text = stringResource(if (isLastPage) R.string.action_get_started else R.string.action_next),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontFamily = GoogleSansRounded,
+                    fontWeight = FontWeight.Bold,
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Icon(
+                    imageVector = if (isLastPage) Icons.Default.Check else Icons.AutoMirrored.Filled.ArrowForward,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
 
 
 

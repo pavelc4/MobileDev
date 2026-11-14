@@ -30,6 +30,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.gdgoc.luminawalls.data.repository.AppThemeMode
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.res.stringResource
+import com.gdgoc.luminawalls.R
+import com.gdgoc.luminawalls.ui.components.LuminaListItem
+import com.gdgoc.luminawalls.ui.components.SetupBottomBar
+import com.gdgoc.luminawalls.ui.components.SetupHeader
 
 /**
  * Setup & Onboarding Wizard (3-Step Pager: Welcome -> Personalization -> All Set).
@@ -52,6 +61,14 @@ fun SetupScreen(
         bottomBar = {
 
             // TODO: [Session 2] Tulis SetupBottomBar untuk tombol navigasi wizard (Next / Finish) di bawah sini:
+            SetupBottomBar(
+                currentPage = step,
+                pageCount = pageCount,
+                onNextClicked = { if (step < pageCount - 1) step += 1 },
+                onFinishClicked = onFinished,
+                isNextButtonEnabled = true,
+                isFinishButtonEnabled = true,
+            )
 
 
 
@@ -104,6 +121,11 @@ private fun WelcomeStep() {
 
         // TODO: [Session 2] Tulis SetupHeader sambutan pembuka di bawah sini:
 
+        SetupHeader(
+            title = stringResource(R.string.setup_welcome_title),
+            subtitle = stringResource(R.string.setup_welcome_subtitle),
+        )
+
 
 
     }
@@ -155,9 +177,29 @@ private fun PersonalizationStep(
 
         // TODO: [Session 2] Tulis SetupHeader pemilihan tema di bawah sini:
 
+        SetupHeader(
+            title = stringResource(R.string.setup_theme_title),
+            subtitle = stringResource(R.string.setup_theme_subtitle),
+        )
+
 
 
         // TODO: [Session 2] Tulis opsi tema menggunakan Column & LuminaListItem di bawah sini:
+
+        Spacer(modifier = Modifier.height(28.dp))
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            themeOptions.forEach { option ->
+                LuminaListItem(
+                    title = stringResource(option.titleRes),
+                    subtitle = stringResource(option.descriptionRes),
+                    shape = RoundedCornerShape(22.dp),
+                    onClick = { onThemeModeSelected(option.mode) },
+                )
+            }
+        }
 
 
 
@@ -177,6 +219,10 @@ private fun DoneStep() {
 
         // TODO: [Session 2] Tulis SetupHeader penutup (selesai) di bawah sini:
 
+        SetupHeader(
+            title = stringResource(R.string.setup_done_title),
+            subtitle = stringResource(R.string.setup_done_subtitle),
+        )
 
 
     }

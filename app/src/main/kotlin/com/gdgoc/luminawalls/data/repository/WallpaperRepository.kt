@@ -21,8 +21,22 @@ object WallpaperRepository {
     // TODO: [Session 2] Inisialisasi daftar wallpaper dummy awal untuk kanvas Home Screen di bawah sini:
 
 
-
-    private val initialWallpapers = emptyList<Wallpaper>()
+    private val initialWallpapers = listOf(
+        Wallpaper(
+            id = "1",
+            title = "lone",
+            author = "Yanto",
+            category = "Anu",
+            tags = listOf("Cyber", "Minimalist"),
+        ),
+        Wallpaper(
+            id = "2",
+            title = "Sunset Bloom",
+            author = "Ariya",
+            category = "Nature",
+            tags = listOf("Nature", "Sunset"),
+        ),
+    )
 
     private val _wallpapers = MutableStateFlow<List<Wallpaper>>(initialWallpapers)
     val wallpapers: StateFlow<List<Wallpaper>> = _wallpapers.asStateFlow()

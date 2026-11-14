@@ -6,6 +6,13 @@ import androidx.compose.ui.res.stringResource
 import com.gdgoc.luminawalls.R
 import com.gdgoc.luminawalls.data.model.Wallpaper
 import com.gdgoc.luminawalls.ui.components.LuminaScreenScaffold
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
+import com.gdgoc.luminawalls.ui.components.WallpaperCard
+
 
 /**
  * Layar Beranda (Home): Menampilkan judul dan katalog wallpaper.
@@ -31,6 +38,24 @@ fun HomeScreen(
     ) {
 
         // TODO: [Session 2] Tampilkan Stacking Card awal (WallpaperCard) di bawah sini:
+
+        if (wallpapers.isNotEmpty()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 14.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                wallpapers.take(2).forEach { wallpaper ->
+                    WallpaperCard(
+                        wallpaper = wallpaper,
+                        onWallpaperClick = onWallpaperClick,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+        }
+
 
 
 
