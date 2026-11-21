@@ -4,6 +4,19 @@ import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 // TODO: [Session 3] Ganti in-memory state ini dengan Jetpack DataStore Preferences
 enum class AppThemeMode {
@@ -12,29 +25,60 @@ enum class AppThemeMode {
     DARK,
 }
 
+
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "luminawalls_prefs")
 class UserPreferencesRepository private constructor(private val context: Context) {
 
     // TODO: [Session 3] Ganti in-memory state ini dengan Jetpack DataStore Preferences di bawah sini:
 
 
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    private val _isSetupCompleted = MutableStateFlow(false)
-    val isSetupCompleted: StateFlow<Boolean> = _isSetupCompleted.asStateFlow()
+    val isSetupCompleted: StateFlow<Boolean> = context.dataStore.data
+        .map { preferences -> preferences[KEY_SETUP_COMPLETED] ?: false }
+        .stateIn(
+            scope = scope,
+            started = SharingStarted.Eagerly,
+            initialValue = false,
+        )
 
-    private val _themeMode = MutableStateFlow(AppThemeMode.FOLLOW_SYSTEM)
-    val themeMode: StateFlow<AppThemeMode> = _themeMode.asStateFlow()
+    val themeMode: StateFlow<AppThemeMode> = context.dataStore.data
+        .map { preferences ->
+            val modeName = preferences[KEY_THEME_MODE] ?: AppThemeMode.FOLLOW_SYSTEM.name
+            try {
+                AppThemeMode.valueOf(modeName)
+            } catch (_: Exception) {
+                AppThemeMode.FOLLOW_SYSTEM
+            }
+        }
+        .stateIn(
+            scope = scope,
+            started = SharingStarted.Eagerly,
+            initialValue = AppThemeMode.FOLLOW_SYSTEM,
+        )
 
     fun setSetupCompleted(completed: Boolean) {
-        _isSetupCompleted.value = completed
+        scope.launch {
+            context.dataStore.edit { preferences ->
+                preferences[KEY_SETUP_COMPLETED] = completed
+            }
+        }
     }
 
     fun setThemeMode(mode: AppThemeMode) {
-        _themeMode.value = mode
+        scope.launch {
+            context.dataStore.edit { preferences ->
+                preferences[KEY_THEME_MODE] = mode.name
+            }
+        }
     }
 
     companion object {
         @Volatile
         private var INSTANCE: UserPreferencesRepository? = null
+
+        private val KEY_SETUP_COMPLETED = booleanPreferencesKey("setup_completed")
+        private val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
 
         fun getInstance(context: Context): UserPreferencesRepository {
             return INSTANCE ?: synchronized(this) {

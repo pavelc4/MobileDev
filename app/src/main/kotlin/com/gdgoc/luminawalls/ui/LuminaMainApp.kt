@@ -174,7 +174,7 @@ fun LuminaMainApp() {
 
                                             // TODO: [Session 3] Navigasikan ke SettingsScreen (AppScreen.Settings) di bawah sini:
 
-
+                                            activeScreen = AppScreen.Settings
 
                                         },
                                     )
@@ -191,6 +191,21 @@ fun LuminaMainApp() {
                 }
 
                 // TODO: [Session 3] Tulis Floating Navigation Bar di bagian bawah untuk navigasi tab Home & Contributors di bawah sini:
+
+                AnimatedVisibility(
+                    visible = activeScreen is AppScreen.MainTab,
+                    enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
+                    exit = slideOutVertically(targetOffsetY = { it }) + fadeOut(),
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                ) {
+                    FloatingNavBar(
+                        selectedTab = currentTab,
+                        onTabSelected = { tab ->
+                            currentTab = tab
+                            activeScreen = AppScreen.MainTab(tab)
+                        },
+                    )
+                }
 
 
 

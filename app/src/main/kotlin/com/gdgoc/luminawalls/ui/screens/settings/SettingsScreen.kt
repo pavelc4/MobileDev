@@ -27,6 +27,12 @@ import com.gdgoc.luminawalls.data.repository.AppThemeMode
 import com.gdgoc.luminawalls.theme.GoogleSansRounded
 import com.gdgoc.luminawalls.ui.components.LuminaListItem
 import com.gdgoc.luminawalls.ui.components.LuminaScreenScaffold
+import androidx.compose.material.icons.rounded.BrightnessAuto
+import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.LightMode
+import androidx.compose.ui.res.stringResource
+import com.gdgoc.luminawalls.R
+import com.gdgoc.luminawalls.ui.components.itemShapeFor
 
 /**
  * Layar Pengaturan: Konfigurasi tema (Monet / Dark / Light).
@@ -72,7 +78,32 @@ fun SettingsScreen(
 
                     // TODO: [Session 3] Tulis opsi pemilihan tema (System, Light, Dark) menggunakan ThemeOptionItem di bawah sini:
 
+                    ThemeOptionItem(
+                        title = stringResource(R.string.settings_theme_system),
+                        subtitle = stringResource(R.string.settings_theme_system_desc),
+                        icon = Icons.Rounded.BrightnessAuto,
+                        selected = currentThemeMode == AppThemeMode.FOLLOW_SYSTEM,
+                        onClick = { onThemeModeSelected(AppThemeMode.FOLLOW_SYSTEM) },
+                        shape = itemShapeFor(0, 3),
+                    )
 
+                    ThemeOptionItem(
+                        title = stringResource(R.string.settings_theme_light),
+                        subtitle = stringResource(R.string.settings_theme_light_desc),
+                        icon = Icons.Rounded.LightMode,
+                        selected = currentThemeMode == AppThemeMode.LIGHT,
+                        onClick = { onThemeModeSelected(AppThemeMode.LIGHT) },
+                        shape = itemShapeFor(1, 3),
+                    )
+
+                    ThemeOptionItem(
+                        title = stringResource(R.string.settings_theme_dark),
+                        subtitle = stringResource(R.string.settings_theme_dark_desc),
+                        icon = Icons.Rounded.DarkMode,
+                        selected = currentThemeMode == AppThemeMode.DARK,
+                        onClick = { onThemeModeSelected(AppThemeMode.DARK) },
+                        shape = itemShapeFor(2, 3),
+                    )
 
                 }
             }
