@@ -167,7 +167,7 @@ fun LuminaMainApp() {
 
                                             // TODO: [Session 4] Navigasikan ke PreviewScreen (AppScreen.Preview(wall)) di bawah sini:
 
-
+                                            activeScreen = AppScreen.Preview(wall)
 
                                         },
                                         onSettingsClick = {

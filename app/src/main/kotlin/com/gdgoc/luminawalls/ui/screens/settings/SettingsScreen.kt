@@ -33,6 +33,10 @@ import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.ui.res.stringResource
 import com.gdgoc.luminawalls.R
 import com.gdgoc.luminawalls.ui.components.itemShapeFor
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.IconButtonDefaults
 
 /**
  * Layar Pengaturan: Konfigurasi tema (Monet / Dark / Light).
@@ -50,9 +54,21 @@ fun SettingsScreen(
         leadingAction = {
 
             // TODO: [Session 4] Tulis FilledIconButton kembali (onBackClick) di bawah sini:
-
-
-
+            FilledIconButton(
+                onClick = onBackClick,
+                shape = CircleShape,
+                colors = IconButtonDefaults.filledIconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                ),
+                modifier = Modifier.size(42.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                    contentDescription = stringResource(R.string.action_back),
+                    modifier = Modifier.size(20.dp),
+                )
+            }
         },
         modifier = modifier,
     ) {

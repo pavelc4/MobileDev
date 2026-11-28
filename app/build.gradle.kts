@@ -71,6 +71,9 @@ dependencies {
 
 
 
+    implementation(libs.coil.compose)
+
+
     // TODO: [Session 5] Tambahkan Networking (OkHttp) & Image Loading (Coil) di bawah sini:
 
 

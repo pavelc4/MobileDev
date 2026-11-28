@@ -100,6 +100,38 @@ fun ContributorsScreen(
         ) {
 
             // TODO: [Session 4] Buat LuminaHeroCard, GdgocTeamBlock, dan ContributorsBlock di bawah sini:
+            // TODO: [Session 4] Buat LuminaHeroCard, GdgocTeamBlock, dan ContributorsBlock di bawah sini:
+            item(key = "hero_card") {
+                LuminaHeroCard()
+            }
+
+            item(key = "team_header") {
+                SectionHeader(
+                    title = androidx.compose.ui.res.stringResource(com.gdgoc.luminawalls.R.string.about_team_title),
+                    subtitle = androidx.compose.ui.res.stringResource(com.gdgoc.luminawalls.R.string.about_team_subtitle),
+                )
+            }
+
+            item(key = "team_cards") {
+                GdgocTeamBlock(
+                    onInstructorClick = { openUrl("https://github.com/pavelc4") },
+                    onCoreTeamClick = { openUrl("https://www.instagram.com/gdgocwidyatama?xtok=MWh5Z2N6NnJzdHJhZg==") },
+                )
+            }
+
+            item(key = "contributors_header") {
+                SectionHeader(
+                    title = androidx.compose.ui.res.stringResource(com.gdgoc.luminawalls.R.string.about_contributors_title),
+                    subtitle = androidx.compose.ui.res.stringResource(com.gdgoc.luminawalls.R.string.about_contributors_subtitle),
+                )
+            }
+
+            item(key = "contributors_list") {
+                ContributorsBlock(
+                    contributors = contributors,
+                    onOpenGithub = { openUrl(it) },
+                )
+            }
 
 
 
@@ -256,6 +288,38 @@ private fun ContributorsBlock(
 ) {
 
     // TODO: [Session 4] Tampilkan daftar kontributor menggunakan Column, LuminaListItem, dan avatar foto di bawah sini:
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        val contributorBadge =
+            androidx.compose.ui.res.stringResource(com.gdgoc.luminawalls.R.string.about_badge_contributor)
+
+        contributors.forEachIndexed { index, contributor ->
+            val avatarUrl = contributor.avatarUrl ?: "https://github.com/${contributor.name}.png"
+            LuminaListItem(
+                title = contributor.name,
+                shape = itemShapeFor(index, contributors.size),
+                trailingBadgeText = contributorBadge,
+                onClick = { onOpenGithub(contributor.github) },
+                leadingContent = {
+                    Surface(
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.primaryContainer,
+                        modifier = Modifier.size(44.dp),
+                    ) {
+                        NetworkImage(
+                            url = avatarUrl,
+                            contentDescription = contributor.name,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .clip(CircleShape),
+                        )
+                    }
+                },
+            )
+        }
+    }
 
 
 

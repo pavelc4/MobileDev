@@ -77,6 +77,8 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.res.stringResource
+import com.gdgoc.luminawalls.R
 
 /**
  * Preview Screen inspired by ShinkaiWalls / Auriya:
@@ -121,6 +123,21 @@ fun PreviewScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // TODO: [Session 4] Tulis FilledIconButton kembali (onBackClick) di bawah sini:
+            FilledIconButton(
+                onClick = onBackClick,
+                shape = CircleShape,
+                colors = IconButtonDefaults.filledIconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                ),
+                modifier = Modifier.size(42.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                    contentDescription = stringResource(R.string.action_back),
+                    modifier = Modifier.size(20.dp),
+                )
+            }
 
 
 
