@@ -15,6 +15,15 @@ android {
         versionName = "1.0"
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = rootProject.file("keystore/release.jks")
+            storePassword = "luminawalls123"
+            keyAlias = "luminawalls"
+            keyPassword = "luminawalls123"
+        }
+    }
+
     buildTypes {
         debug {
             isMinifyEnabled = false
@@ -22,8 +31,8 @@ android {
 
         // TODO: [Session 5] Aktifkan optimasi R8 pada mode Release saat belajar rilis produksi
         release {
-            isMinifyEnabled = false // TODO: Ubah ke `true` untuk mengaktifkan R8 code shrinking & obfuscation
-            isShrinkResources = false // TODO: Ubah ke `true` untuk menghapus aset yang tidak dipakai
+            isMinifyEnabled = true // TODO: Ubah ke `true` untuk mengaktifkan R8 code shrinking & obfuscation
+            isShrinkResources = true // TODO: Ubah ke `true` untuk menghapus aset yang tidak dipakai
 
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -71,10 +80,12 @@ dependencies {
 
 
 
-    implementation(libs.coil.compose)
-
 
     // TODO: [Session 5] Tambahkan Networking (OkHttp) & Image Loading (Coil) di bawah sini:
+
+    implementation(libs.coil.compose)
+
+    implementation(libs.okhttp)
 
 
 

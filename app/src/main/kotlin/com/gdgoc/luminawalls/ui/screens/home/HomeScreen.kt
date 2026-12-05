@@ -65,24 +65,6 @@ fun HomeScreen(
 
         // TODO: [Session 2] Tampilkan Stacking Card awal (WallpaperCard) di bawah sini:
 
-        if (wallpapers.isNotEmpty()) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 14.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                wallpapers.take(2).forEach { wallpaper ->
-                    WallpaperCard(
-                        wallpaper = wallpaper,
-                        onWallpaperClick = onWallpaperClick,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-            }
-        }
-
-
 
 
         // TODO: [Session 3] Ubah menjadi LazyVerticalGrid 2 kolom di bawah sini:

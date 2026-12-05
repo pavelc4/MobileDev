@@ -19,7 +19,9 @@ object ContributorRepository {
 
 
 
-    const val DEFAULT_REPO_URL = "https://github.com/gdgocwidyatama/MobileDev"
+//    const val DEFAULT_REPO_URL = "https://github.com/gdgocwidyatama/MobileDev"
+// TODO: [Session 4] Masukkan URL repositori GitHub LuminaWalls kamu di bawah sini:
+const val DEFAULT_REPO_URL = "https://github.com/gdgocwidyatama/Substitution-MobileDev"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -116,8 +118,5 @@ object ContributorRepository {
                 connection.disconnect()
             }
 
-
-
-            emptyList()
         }
 }
